@@ -4,7 +4,7 @@
 notebooks/03_Polynomial_Regression.ipynb   Trình bày: ghép các lớp, vẽ hình, nhận xét
 src/polynomial/
   infrastructure/                          Bên ngoài: file và thư viện
-    du_lieu.py                             Đọc CSV (đã xong)
+    du_lieu.py                             Đọc CSV
     mo_hinh_sklearn.py                     Bản Scikit-learn
   application/                             Các việc cần làm với mô hình
     chon_bac.py                            Chọn bậc n bằng cross-validation
@@ -23,11 +23,10 @@ tests/test_polynomial.py                   Kiểm tra cả ba lớp
 
 Nhờ vậy, `chon_bac` chạy được với cả bản tự viết lẫn bản Scikit-learn mà không phải sửa code.
 
-## Thứ tự làm
+## Cách chạy
 
-1. `domain/polynomial_regression.py`
-2. `application/danh_gia.py`, rồi `application/chon_bac.py`
-3. `infrastructure/mo_hinh_sklearn.py`
-4. Notebook 03, bước 7–10
+1. Cài thư viện: `pip install -r requirements.txt`
+2. Kiểm tra code: `python tests/test_polynomial.py`, cả 4 dòng phải báo `OK`.
+3. Mở notebook 03 và chọn Run All. Hình được lưu vào `results/figures/poly_*.png`.
 
-Sau mỗi bước, chạy `python tests/test_polynomial.py`. Dòng `TODO` là chưa viết, `OK` là đã đúng.
+Nên đọc code theo thứ tự: `domain`, `application`, `infrastructure`, rồi notebook.

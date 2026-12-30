@@ -1,5 +1,7 @@
 # DOMAIN: thuật toán Polynomial Regression tự viết. Chỉ dùng numpy.
-# KHUNG: mỗi hàm còn TODO. Kiểm tra bằng: python tests/test_polynomial.py
+# Kiểm tra bằng: python tests/test_polynomial.py
+
+from itertools import combinations_with_replacement
 
 import numpy as np
 
@@ -10,7 +12,9 @@ def chuan_hoa(X_train, X):
 
     mean và std chỉ tính từ X_train, kể cả khi X là validation hoặc test.
     """
-    raise NotImplementedError("TODO: chuan_hoa")
+    mean = X_train.mean(axis=0)
+    std = X_train.std(axis=0)
+    return (X - mean) / std
 
 
 # 2. Tạo đặc trưng đa thức (Scikit-learn: PolynomialFeatures)
@@ -19,24 +23,32 @@ def tao_dac_trung(X, n):
 
     Ví dụ 2 biến, bậc 2: [1, x1, x2, x1^2, x1*x2, x2^2].
     Với 5 biến, bậc 2 phải ra 21 cột.
-    Gợi ý: itertools.combinations_with_replacement.
     """
-    raise NotImplementedError("TODO: tao_dac_trung")
+    so_bien = X.shape[1]
+    cot = [np.ones(len(X))]
+
+    for bac in range(1, n + 1):
+        # Mỗi tổ hợp là một cột: (0, 0) là x1^2, (0, 1) là x1*x2
+        for to_hop in combinations_with_replacement(range(so_bien), bac):
+            cot.append(np.prod(X[:, to_hop], axis=1))
+
+    return np.column_stack(cot)
 
 
 # 3. Tìm hệ số (Scikit-learn: LinearRegression.fit)
 def poly_fit(Z, y):
     """Trả về vector b làm MSE = mean((y - Z @ b)^2) nhỏ nhất.
 
-    Gợi ý: np.linalg.lstsq, ổn định hơn nghịch đảo ma trận Z^T Z.
+    Dùng lstsq vì ổn định hơn nghịch đảo ma trận Z^T Z.
     """
-    raise NotImplementedError("TODO: poly_fit")
+    b, *_ = np.linalg.lstsq(Z, y, rcond=None)
+    return b
 
 
 # 4. Dự đoán (Scikit-learn: LinearRegression.predict)
 def poly_predict(Z, b):
     """Trả về y_du_doan = Z @ b."""
-    raise NotImplementedError("TODO: poly_predict")
+    return Z @ b
 
 
 # Ghép 4 hàm trên, có fit/predict giống mô hình Scikit-learn

@@ -16,6 +16,15 @@ from polynomial.infrastructure.du_lieu import doc_du_lieu
 from polynomial.infrastructure.mo_hinh_sklearn import tao_mo_hinh_sklearn
 
 
+def test_du_lieu():
+    X_train, X_test, y_train, y_test = doc_du_lieu()
+    assert X_train.shape == (331, 5) and X_test.shape == (83, 5)
+    train, test = X_train.assign(gia=y_train), X_test.assign(gia=y_test)
+    assert not train.isna().any().any() and not test.isna().any().any()
+    # Không căn nào vừa nằm trong train vừa nằm trong test
+    assert train.merge(test).empty
+
+
 def test_domain():
     # Chuẩn hóa test phải dùng mean và std của train
     train = np.array([[0.0], [2.0]])
@@ -51,7 +60,7 @@ def test_khop_sklearn():
 
 
 if __name__ == "__main__":
-    for test in (test_domain, test_application, test_khop_sklearn):
+    for test in (test_du_lieu, test_domain, test_application, test_khop_sklearn):
         try:
             test()
             print("OK  ", test.__name__)

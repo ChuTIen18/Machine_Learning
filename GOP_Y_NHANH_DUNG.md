@@ -4,6 +4,17 @@ Phần lý thuyết (bước 1–6) đã có bạn khác làm. Dũng phụ trác
 
 Các số đối chiếu bên dưới được tính bằng Scikit-learn từ `train.csv` và `test.csv` của nhánh. Dũng cần chạy lại trong notebook, không chép số vào bài.
 
+## Bước 7–10 đã đủ chưa?
+
+**Chưa đủ.** Tình trạng hiện tại của phần KNN:
+
+| Bước | Tình trạng | Đã có | Còn thiếu |
+|---|---|---|---|
+| 7. EDA, case study, chọn tham số | Một phần | Biểu đồ EDA, chọn tham số bằng CV | Nhận xét EDA, case study, giải thích overfitting và underfitting |
+| 8. Giải thích hàm tự viết | Một phần | Code KNN tự viết, danh sách các bước ngắn | Giải thích từng hàm, hàm chuẩn hóa tự viết, ví dụ tính tay |
+| 9. So bản tự viết với thư viện | Gần đủ | Bảng so sai số và thời gian | Mức lệch từng căn, lý do lệch, nhận xét |
+| 10. Bảng chấm điểm | Một phần | MAE, RMSE, R² trên test | MSE, mốc so sánh, chia lại 100 lần, bảng chấm điểm, kết luận |
+
 ## Phần đã tốt, nên giữ
 
 - Scaler chỉ fit trên train và nằm trong pipeline khi chạy CV.
@@ -94,7 +105,7 @@ Phải trả lời được: *trên tập test, mô hình đoán tốt đến đ
 - [ ] Chia lại train/test 100 lần, báo RMSE trung bình và độ lệch chuẩn để chắc kết quả không do may mắn.
 - [ ] Điền phần KNN vào bảng chấm điểm chung: độ chính xác, thời gian train, thời gian dự đoán, bộ nhớ, an toàn khi ngoại suy, dễ giải thích.
 
-Tiến phụ trách phần Polynomial. Hai bên cần giữ chung 5 biến, file train/test và cách chia CV (`KFold(5, shuffle=True, random_state=42)`) để ghép được bảng cuối.
+Tien phụ trách phần Polynomial. Hai bên cần giữ chung 5 biến, file train/test và cách chia CV (`KFold(5, shuffle=True, random_state=42)`) để ghép được bảng cuối.
 
 ## Xong khi
 

@@ -7,7 +7,7 @@ import pandas as pd
 from sklearn.base import clone
 from sklearn.metrics import (mean_absolute_error, mean_squared_error,
                              r2_score)
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import KFold, train_test_split
 
 
 def chi_so(y, du_doan):
@@ -33,6 +33,24 @@ def chia_lai_nhieu_lan(cac_mo_hinh, X, y, so_lan=100, ty_le_test=0.2):
             du_doan = clone(m).fit(X_tr, y_tr).predict(X_te)
             kq[ten].append(np.sqrt(mean_squared_error(y_te, du_doan)))
     return pd.DataFrame(kq)
+
+
+def so_sanh_kfold(cac_mo_hinh, X, y, cac_so_fold=(5, 10), seed=42):
+    """Chấm các mô hình bằng K-fold, mỗi dòng là một fold của một mô hình.
+
+    Với mỗi số fold, mọi mô hình dùng chung cách chia để so sánh công bằng.
+    Mỗi căn được làm test đúng một lần.
+    """
+    dong = []
+    for so_fold in cac_so_fold:
+        cv = KFold(n_splits=so_fold, shuffle=True, random_state=seed)
+        for fold, (tr, te) in enumerate(cv.split(X), start=1):
+            for ten, m in cac_mo_hinh.items():
+                du_doan = clone(m).fit(X[tr], y[tr]).predict(X[te])
+                dong.append({"so_fold": so_fold, "fold": fold, "mo_hinh": ten,
+                             "n_train": len(tr), "n_test": len(te),
+                             **chi_so(y[te], du_doan)})
+    return pd.DataFrame(dong)
 
 
 def do_lech(a, b, nguong=1e-8):

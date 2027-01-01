@@ -48,7 +48,7 @@ def du_doan_ngoai_fold(model, X, y):
     return kq
 
 
-def rmse_theo_vi_tri(model, X, y, toa_do, so_lan=10):
+def rmse_theo_vi_tri(model, X, y, toa_do, so_lan=100):
     """Các căn cùng tọa độ nằm chung một fold, mô phỏng vị trí mới.
 
     Trả về RMSE validation trung bình của `so_lan` cách chia.
